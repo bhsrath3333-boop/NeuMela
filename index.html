@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>NeuMela · Book a stall</title>
+<meta name="description" content="Concept prototype for the Tata Imagination Challenge 2026: book a stall at a pop-up market on NeuMela.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23201c4f'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='800' text-anchor='middle' fill='%23e4252b'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #201c4f; --text: #1d1a3d; --body: #3a3658; --muted: #5f5b7a; --line: #e4e2ee; --soft: #f5f4f9;
+  --mela: #e4252b; --mela-tint: #fdecec; --mela-text: #b3121a;
+  --leaf: #0e8574; --leaf-tint: #e3f3ef; --leaf-text: #0a6b5d;
+  --gold: #fbb01f; --gold-tint: #fff4dc; --gold-text: #8a5a00;
+  --display: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--text); background: #fff; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, p { margin: 0; }
+svg { display: block; }
+
+.app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: #fff; overflow: hidden; position: relative; }
+.screen { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+main { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 16px; }
+main > * { flex-shrink: 0; }
+footer { padding: 14px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
+
+.home-head { display: flex; align-items: center; justify-content: space-between; padding: calc(18px + env(safe-area-inset-top)) 20px 6px; }
+.brand { font-family: var(--display); font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.brand .n { color: var(--ink); } .brand .m { color: var(--mela); }
+.loc { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #4a4668; }
+.bar { display: flex; align-items: center; gap: 12px; padding: calc(14px + env(safe-area-inset-top)) 16px 12px; border-bottom: 1px solid var(--line); }
+.back { flex: none; width: 44px; height: 44px; border-radius: 22px; border: 0; background: var(--soft); display: flex; align-items: center; justify-content: center; }
+.bar-title { font-family: var(--display); font-size: 18px; font-weight: 800; }
+.bar-sub { font-size: 13px; color: var(--muted); }
+
+.hello { font-size: 14px; color: var(--muted); }
+.h1 { font-family: var(--display); font-size: 27px; line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; margin-top: 4px; }
+.search { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-radius: 14px; background: var(--soft); color: var(--muted); }
+.search input { flex: 1; min-width: 0; height: 44px; border: 0; outline: none; background: transparent; font-size: 16px; color: var(--text); }
+.search:focus-within { box-shadow: 0 0 0 2px var(--ink); }
+.sechead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.h2 { font-size: 16px; font-weight: 700; }
+.small { font-size: 12px; color: var(--muted); }
+
+.card { display: flex; flex-direction: column; gap: 10px; width: 100%; padding: 16px; border-radius: 18px; border: 1px solid var(--line); background: #fff; text-align: left; }
+.card.top { border: 1.5px solid var(--ink); box-shadow: 0 8px 20px rgba(32, 28, 79, 0.10); }
+.card.top:active { transform: scale(0.99); }
+.card-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; width: 100%; }
+.card-name { font-family: var(--display); font-size: 19px; font-weight: 800; line-height: 1.2; }
+.card-price { flex: none; text-align: right; }
+.card-price b { display: block; font-size: 17px; font-weight: 800; }
+.card-price span { display: block; font-size: 12px; color: var(--muted); }
+.meta { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.meta span { display: flex; align-items: center; gap: 6px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { padding: 4px 10px; border-radius: 8px; background: var(--soft); color: #4a4668; font-size: 12px; font-weight: 600; }
+.pill.red { background: var(--mela-tint); color: var(--mela-text); font-weight: 700; }
+.pill.gold { background: var(--gold-tint); color: var(--gold-text); font-weight: 700; }
+.badge { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: var(--leaf-tint); color: var(--leaf-text); font-size: 12px; font-weight: 700; }
+.disclaimer { font-size: 12px; line-height: 1.45; color: var(--muted); text-align: center; padding-top: 4px; }
+
+.hero { padding: 20px; border-radius: 20px; background: var(--ink); color: #fff; display: flex; flex-direction: column; gap: 8px; }
+.hero .tag { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: 12px; font-weight: 700; }
+.hero h1 { font-family: var(--display); font-size: 26px; line-height: 1.15; font-weight: 800; margin-top: 4px; }
+.hero .org { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #d9d6f2; }
+.hero .when { font-size: 14px; font-weight: 600; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.fact { padding: 12px 14px; border-radius: 14px; background: var(--soft); }
+.fact b { display: block; font-size: 18px; font-weight: 800; }
+.fact span { font-size: 12px; color: var(--muted); }
+.section { display: flex; flex-direction: column; gap: 10px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { padding: 6px 12px; border-radius: 999px; background: var(--soft); color: #4a4668; font-size: 13px; font-weight: 600; }
+.tags span.hit { background: var(--leaf-tint); color: var(--leaf-text); font-weight: 700; }
+.checks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--body); }
+.checks li { display: flex; gap: 10px; align-items: flex-start; }
+.checks svg { flex: none; margin-top: 2px; }
+.review { padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.stars { font-size: 13px; font-weight: 700; color: var(--gold-text); letter-spacing: 1px; }
+.review p { font-size: 14px; line-height: 1.45; }
+
+.buyrow { display: flex; align-items: center; gap: 16px; }
+.buyrow .p b { display: block; font-size: 18px; font-weight: 800; }
+.buyrow .p span { font-size: 12px; color: var(--muted); }
+.cta { width: 100%; height: 52px; border: 0; border-radius: 14px; background: var(--mela); color: #fff; font-size: 16px; font-weight: 700; }
+.cta:active { filter: brightness(0.92); }
+.cta.dark { background: var(--ink); }
+.buyrow .cta { flex: 1; }
+
+.map { padding: 14px; border-radius: 18px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.zone { height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+.zone.in { background: var(--ink); color: #fff; letter-spacing: 0.08em; text-transform: uppercase; }
+.zone.out { background: var(--soft); color: var(--muted); }
+.grid6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.stall { height: 44px; border-radius: 10px; border: 1.5px solid #8c88a6; background: #fff; color: var(--text); font-size: 13px; font-weight: 700; padding: 0; }
+.stall.booked { background: #ebeaf2; border-color: #ebeaf2; color: var(--muted); cursor: not-allowed; }
+.stall.mine { background: var(--mela); border-color: var(--mela); color: #fff; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: #4a4668; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.sw { width: 16px; height: 16px; border-radius: 5px; }
+.sw.o { border: 1.5px solid #8c88a6; background: #fff; }
+.sw.b { background: #ebeaf2; }
+.sw.m { background: var(--mela); }
+.pick { padding: 14px 16px; border-radius: 16px; background: var(--gold-tint); display: flex; flex-direction: column; gap: 4px; }
+.pick .top { display: flex; justify-content: space-between; font-size: 17px; font-weight: 800; }
+.pick p { font-size: 13px; line-height: 1.45; color: #5c4300; }
+
+.summary { padding: 16px; border-radius: 16px; background: var(--soft); display: flex; flex-direction: column; gap: 4px; }
+.summary .name { font-family: var(--display); font-size: 18px; font-weight: 800; }
+.summary .what { margin-top: 6px; font-size: 14px; font-weight: 700; }
+.opt { display: flex; align-items: flex-start; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; cursor: pointer; }
+.opt input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--mela); }
+.opt .t { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.opt .t b { font-size: 15px; }
+.opt .t span { font-size: 13px; color: var(--muted); }
+.opt .amt { flex: none; font-size: 15px; font-weight: 700; }
+.opt .amt.green { color: var(--leaf-text); }
+.rows { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.row { display: flex; justify-content: space-between; gap: 12px; }
+.row.green { color: var(--leaf-text); }
+.row.total { padding-top: 10px; border-top: 1px solid var(--line); font-size: 17px; font-weight: 800; }
+fieldset { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px; }
+legend { padding: 0; margin-bottom: 8px; font-size: 16px; font-weight: 700; }
+.radio { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.radio input { width: 18px; height: 18px; margin: 0; accent-color: var(--mela); }
+.note { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.demo { margin-top: 8px; font-size: 12px; color: var(--muted); text-align: center; }
+
+.done-head { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding-top: calc(16px + env(safe-area-inset-top)); }
+.tick { width: 60px; height: 60px; border-radius: 30px; background: var(--leaf); color: #fff; display: flex; align-items: center; justify-content: center; }
+.done-head h1 { font-family: var(--display); font-size: 27px; font-weight: 800; margin-top: 6px; }
+.done-head p { font-size: 14px; color: var(--muted); }
+.pass { padding: 18px; border-radius: 20px; border: 1.5px dashed #b9b5cf; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.qr { padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.passgrid { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center; }
+.passgrid span { display: block; font-size: 12px; color: var(--muted); }
+.passgrid b { font-size: 16px; }
+.info { padding: 14px 16px; border-radius: 16px; background: var(--soft); display: flex; flex-direction: column; gap: 4px; }
+.info b { font-size: 15px; }
+.info span { font-size: 13px; color: var(--muted); }
+.todo { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--body); }
+.todo li { display: flex; gap: 10px; align-items: center; }
+.todo li::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid #8c88a6; }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.caption { display: none; }
+
+@media (min-width: 600px) {
+  body { background: #eceaf5; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 24px 16px; gap: 14px; }
+  .app { width: 390px; height: 844px; max-height: calc(100vh - 80px); border-radius: 44px; border: 10px solid #0f0d22; box-shadow: 0 30px 70px rgba(20, 16, 60, 0.25); }
+  .caption { display: block; max-width: 390px; font-size: 13px; line-height: 1.45; color: var(--muted); text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app" aria-live="polite"></div>
+<p class="caption">NeuMela concept prototype for the Tata Imagination Challenge 2026. Markets, prices and payments are sample data. Not a live Tata product.</p>
+
+<script>
+(function () {
+  var S = { view: 'find', stall: 'B4', helper: false, reel: false, coins: true, pay: 'upi' };
+  var OPEN = ['A2', 'A5', 'B4', 'B6', 'C1', 'C3', 'D5', 'E2', 'E6'];
+  var app = document.getElementById('app');
+  var lastView = null;
+
+  function rs(n) { return '₹' + n.toLocaleString('en-IN'); }
+  function price() { return S.stall.charAt(0) === 'A' ? 3000 : 2500; }
+  function addons() { return (S.helper ? 800 : 0) + (S.reel ? 1500 : 0); }
+  function total() { return price() + addons() + 25 - (S.coins ? 120 : 0); }
+
+  var I = {
+    pin: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    pinS: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    cal: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>',
+    search: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>',
+    back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
+    shield: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><polyline points="9 12 11 14 15 10"/></svg>',
+    check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0e8574" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+    tick: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
+  };
+
+  function bar(title, sub, label) {
+    return '<header class="bar"><button type="button" class="back" data-back aria-label="' + label + '">' + I.back + '</button>' +
+      '<div style="min-width:0"><div class="bar-title">' + title + '</div>' + (sub ? '<div class="bar-sub">' + sub + '</div>' : '') + '</div></header>';
+  }
+
+  function find() {
+    return '<div class="screen">' +
+      '<header class="home-head"><div class="brand"><span class="n">Neu</span><span class="m">Mela</span></div>' +
+      '<div class="loc">' + I.pin + '<span>HSR Layout, Bengaluru</span></div></header>' +
+      '<main>' +
+        '<div><p class="hello">Hi Meera</p><h1 class="h1">Find a stall for your crochet</h1></div>' +
+        '<label class="search">' + I.search + '<input type="search" placeholder="Search markets or areas" aria-label="Search markets or areas"></label>' +
+        '<div class="sechead"><h2 class="h2">This weekend, 31 Oct – 1 Nov</h2><span class="small">Best match first</span></div>' +
+        '<button type="button" class="card top" data-go="market">' +
+          '<span class="badge">Top match for crochet</span>' +
+          '<span class="card-row"><span class="card-name">Indiranagar Sunday Flea</span><span class="card-price"><b>₹2,500</b><span>per stall</span></span></span>' +
+          '<span class="meta"><span>' + I.cal + 'Sun 1 Nov · 11 am – 8 pm</span><span>' + I.pinS + '100 Feet Road, Indiranagar · 6 km</span></span>' +
+          '<span class="pills"><span class="pill red">9 of 30 stalls left</span><span class="pill">≈1,500 visitors</span><span class="pill">★ 4.6 from sellers</span></span>' +
+        '</button>' +
+        '<div class="card">' +
+          '<div class="card-row"><div class="card-name" style="font-size:18px">Koramangala Brewery Market</div><div class="card-price"><b>₹5,000</b><span>for 2 days</span></div></div>' +
+          '<div class="meta">Sat 31 Oct + Sun 1 Nov · 12 – 9 pm · 3 km</div>' +
+          '<div class="pills"><span class="pill red">3 of 6 stalls left</span><span class="pill">≈600 visitors</span><span class="pill">★ 4.4 from sellers</span></div>' +
+        '</div>' +
+        '<div class="card">' +
+          '<div class="card-row"><div class="card-name" style="font-size:18px">Lakeview Residency Diwali Mela</div><div class="card-price"><b>₹1,500</b><span>per stall</span></div></div>' +
+          '<div class="meta">Sat 31 Oct · 4 – 10 pm · Bellandur · 5 km</div>' +
+          '<div class="pills"><span class="pill red">12 of 20 stalls left</span><span class="pill">≈800 residents</span><span class="pill gold">New on NeuMela</span></div>' +
+        '</div>' +
+        '<p class="disclaimer">Concept prototype for the Tata Imagination Challenge 2026. Markets, prices and payments are sample data.</p>' +
+      '</main></div>';
+  }
+
+  function market() {
+    var li = function (t) { return '<li>' + I.check + '<span>' + t + '</span></li>'; };
+    return '<div class="screen">' + bar('Market details', '', 'Back to markets') +
+      '<main>' +
+        '<div class="hero"><span class="tag">Open-air flea market</span><h1>Indiranagar Sunday Flea</h1>' +
+          '<div class="org">' + I.shield + '<span>Sunday Flea Collective · verified organiser</span></div>' +
+          '<div class="when">Sun 1 Nov · 11 am – 8 pm · 100 Feet Road</div></div>' +
+        '<div class="facts">' +
+          '<div class="fact"><b>≈1,500</b><span>visitors expected</span></div>' +
+          '<div class="fact"><b>9 of 30</b><span>stalls still open</span></div>' +
+          '<div class="fact"><b>6 × 6 ft</b><span>table and 2 chairs</span></div>' +
+          '<div class="fact"><b>4.6 ★</b><span>from 48 sellers</span></div>' +
+        '</div>' +
+        '<div class="section"><h2 class="h2">What sells here</h2><div class="tags"><span class="hit">Handmade</span><span>Home decor</span><span>Desserts</span><span>Plants</span></div></div>' +
+        '<div class="section"><h2 class="h2">Good to know</h2><ul class="checks">' +
+          li('Set up from 9:30 am, pack up by 8:30 pm') + li('No power points, so bring your own UPI QR') +
+          li('Food stalls need FSSAI registration') + li('Free cancellation till Fri 30 Oct, 6 pm') +
+        '</ul></div>' +
+        '<div class="review"><div class="stars" aria-label="5 out of 5">★★★★★</div><p>Good crowd for gifts. My small pieces sold out by 5 pm.</p><div class="small">Divya, candle maker · sold here on 18 Oct</div></div>' +
+      '</main>' +
+      '<footer><div class="buyrow"><div class="p"><b>From ₹2,500</b><span>per stall, per day</span></div><button type="button" class="cta" data-go="stall">Choose a stall</button></div></footer>' +
+      '</div>';
+  }
+
+  function stallScreen() {
+    var cells = '';
+    ['A', 'B', 'C', 'D', 'E'].forEach(function (r) {
+      for (var c = 1; c <= 6; c++) {
+        var id = r + c, open = OPEN.indexOf(id) >= 0, mine = id === S.stall;
+        var cls = 'stall' + (mine ? ' mine' : (open ? '' : ' booked'));
+        var label = 'Stall ' + id + (mine ? ', your pick' : (open ? ', open, ' + (r === 'A' ? '₹3,000' : '₹2,500') : ', booked'));
+        cells += '<button type="button" id="stall-' + id + '" class="' + cls + '"' + (open ? ' data-stall="' + id + '"' : ' disabled') +
+          ' aria-pressed="' + mine + '" aria-label="' + label + '">' + id + '</button>';
+      }
+    });
+    var note = 'A 6 × 6 ft stall with a table and 2 chairs.';
+    if (S.stall === 'B4') note = 'Picked for you: between two handmade stalls, away from the food queue.';
+    else if (S.stall.charAt(0) === 'A') note = 'Front row: the first stalls people see as they walk in.';
+    return '<div class="screen">' + bar('Choose your stall', 'Indiranagar Sunday Flea · Sun 1 Nov', 'Back to market details') +
+      '<main>' +
+        '<div class="map"><div class="zone in">Entrance</div>' +
+          '<div class="small">Row A faces the entrance · ₹3,000. Other rows · ₹2,500.</div>' +
+          '<div class="grid6">' + cells + '</div>' +
+          '<div class="zone out">Food and music area</div></div>' +
+        '<div class="legend"><span><span class="sw o"></span>Open</span><span><span class="sw b"></span>Booked</span><span><span class="sw m"></span>Your pick</span></div>' +
+        '<div class="pick"><div class="top"><span>Stall ' + S.stall + '</span><span>' + rs(price()) + '</span></div><p>' + note + '</p></div>' +
+      '</main>' +
+      '<footer><button type="button" class="cta" data-go="checkout">Continue with stall ' + S.stall + '</button></footer>' +
+      '</div>';
+  }
+
+  function opt(key, title, sub, amt, green) {
+    return '<label class="opt"><input type="checkbox" id="opt-' + key + '" data-toggle="' + key + '"' + (S[key] ? ' checked' : '') + '>' +
+      '<span class="t"><b>' + title + '</b><span>' + sub + '</span></span><span class="amt' + (green ? ' green' : '') + '">' + amt + '</span></label>';
+  }
+
+  function checkout() {
+    return '<div class="screen">' + bar('Review and pay', '', 'Back to stall map') +
+      '<main>' +
+        '<div class="summary"><div class="name">Indiranagar Sunday Flea</div><div class="small" style="font-size:13px">Sun 1 Nov · 11 am – 8 pm · 100 Feet Road</div>' +
+          '<div class="what">Stall ' + S.stall + ' · 6 × 6 ft · table and 2 chairs</div></div>' +
+        '<div class="section" style="gap:8px"><h2 class="h2">Extra help (optional)</h2>' +
+          opt('helper', 'Stall helper', 'A student helps you set up and sell all day', '₹800') +
+          opt('reel', 'Reel of your stall', 'Shot on the day, edited and sent to you by Monday', '₹1,500') +
+          opt('coins', 'Use 120 NeuCoins', 'From your Tata Neu account', '−₹120', true) +
+        '</div>' +
+        '<div class="rows">' +
+          '<div class="row"><span>Stall ' + S.stall + '</span><span>' + rs(price()) + '</span></div>' +
+          (addons() > 0 ? '<div class="row"><span>Extra help</span><span>' + rs(addons()) + '</span></div>' : '') +
+          '<div class="row"><span>Booking fee</span><span>₹25</span></div>' +
+          (S.coins ? '<div class="row green"><span>NeuCoins</span><span>−₹120</span></div>' : '') +
+          '<div class="row total"><span>Total</span><span>' + rs(total()) + '</span></div>' +
+        '</div>' +
+        '<fieldset><legend>Pay with</legend>' +
+          '<label class="radio"><input type="radio" name="pay" id="pay-upi" data-pay="upi"' + (S.pay === 'upi' ? ' checked' : '') + '><span>UPI on Tata Neu</span></label>' +
+          '<label class="radio"><input type="radio" name="pay" id="pay-card" data-pay="card"' + (S.pay === 'card' ? ' checked' : '') + '><span>Credit or debit card</span></label>' +
+        '</fieldset>' +
+        '<p class="note">Free cancellation till Fri 30 Oct, 6 pm. The organiser’s contact unlocks once you pay.</p>' +
+      '</main>' +
+      '<footer><button type="button" class="cta" data-go="booked">Pay ' + rs(total()) + '</button><p class="demo">Demo only. No money is taken.</p></footer>' +
+      '</div>';
+  }
+
+  function qrSvg() {
+    var seed = 11, rects = '';
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    var F = [[0, 0], [14, 0], [0, 14]];
+    for (var y = 0; y < 21; y++) {
+      for (var x = 0; x < 21; x++) {
+        var on = false, f = null;
+        for (var k = 0; k < 3; k++) { var p = F[k]; if (x >= p[0] && x < p[0] + 7 && y >= p[1] && y < p[1] + 7) f = p; }
+        if (f) {
+          var dx = x - f[0], dy = y - f[1];
+          on = dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4);
+        } else {
+          var near = false;
+          for (var j = 0; j < 3; j++) { var q = F[j]; if (x >= q[0] - 1 && x <= q[0] + 7 && y >= q[1] - 1 && y <= q[1] + 7) near = true; }
+          on = near ? false : rnd() > 0.5;
+        }
+        if (on) rects += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+      }
+    }
+    return '<svg class="qr-svg" viewBox="0 0 21 21" width="147" height="147" shape-rendering="crispEdges" role="img" aria-label="Stall pass QR code"><g fill="#1d1a3d">' + rects + '</g></svg>';
+  }
+
+  function booked() {
+    return '<div class="screen"><main style="padding-top:28px">' +
+        '<div class="done-head"><div class="tick">' + I.tick + '</div><h1>Stall ' + S.stall + ' is yours</h1><p>Indiranagar Sunday Flea · Sun 1 Nov</p></div>' +
+        '<div class="pass"><div class="qr">' + qrSvg() + '</div><p class="note" style="margin:0">Show this at the gate to check in</p>' +
+          '<div class="passgrid"><div><span>Stall</span><b>' + S.stall + '</b></div><div><span>Set up from</span><b>9:30 am</b></div><div><span>Paid</span><b>' + rs(total()) + '</b></div></div></div>' +
+        '<div class="info"><b>Organiser contact unlocked</b><span>Chat with Sunday Flea Collective from My bookings.</span>' +
+          (S.helper ? '<span>Your stall helper’s details arrive by Friday.</span>' : '') + '</div>' +
+        '<div class="section" style="gap:8px"><h2 class="h2">Before Sunday</h2><ul class="todo"><li>Price tags on every piece</li><li>Your UPI QR, printed</li><li>A cloth for the table</li></ul></div>' +
+        '<p class="note">After the market, log your sales and rate it. That helps the next seller choose, and builds your own sales record.</p>' +
+      '</main>' +
+      '<footer><button type="button" class="cta dark" data-done>Done</button></footer></div>';
+  }
+
+  var VIEWS = { find: find, market: market, stall: stallScreen, checkout: checkout, booked: booked };
+
+  function render() {
+    var oldMain = app.querySelector('main');
+    var keepScroll = (lastView === S.view && oldMain) ? oldMain.scrollTop : 0;
+    var focusId = document.activeElement && document.activeElement.id;
+    app.innerHTML = VIEWS[S.view]();
+    var newMain = app.querySelector('main');
+    if (newMain) newMain.scrollTop = keepScroll;
+    if (lastView === S.view && focusId) {
+      var el = document.getElementById(focusId);
+      if (el) el.focus({ preventScroll: true });
+    }
+    lastView = S.view;
+  }
+
+  function go(v) {
+    S.view = v;
+    try { history.pushState({ v: v }, '', '#' + v); } catch (e) {}
+    render();
+  }
+
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go],[data-back],[data-stall],[data-done]');
+    if (!t) return;
+    if (t.hasAttribute('data-go')) { go(t.getAttribute('data-go')); return; }
+    if (t.hasAttribute('data-back')) { if (history.state && history.state.v) history.back(); else { S.view = 'find'; render(); } return; }
+    if (t.hasAttribute('data-stall')) { S.stall = t.getAttribute('data-stall'); render(); return; }
+    if (t.hasAttribute('data-done')) {
+      S.stall = 'B4'; S.helper = false; S.reel = false; S.coins = true; S.pay = 'upi';
+      go('find');
+    }
+  });
+
+  app.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.hasAttribute('data-toggle')) { var k = t.getAttribute('data-toggle'); S[k] = !S[k]; render(); }
+    if (t.hasAttribute('data-pay')) { S.pay = t.getAttribute('data-pay'); render(); }
+  });
+
+  window.addEventListener('popstate', function (e) {
+    S.view = (e.state && e.state.v) || 'find';
+    render();
+  });
+
+  try { history.replaceState({ v: 'find' }, '', location.pathname + location.search); } catch (e) {}
+  render();
+})();
+</script>
+</body>
+</html>
