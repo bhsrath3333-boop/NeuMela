@@ -33,6 +33,7 @@
     '.bzg-body h3{margin:.3rem 0 0;font-size:1.35rem;line-height:1.15}' +
     '.bzg-body p{margin:.4rem 0 0;font-size:.92rem;line-height:1.45;opacity:.72;flex:1}' +
     '.bzg-body .btn-primary{margin-top:1rem;align-self:flex-start}' +
+    '.bzg-top{display:flex;gap:.5rem;margin-left:auto;margin-right:.5rem}' +
     '.bzg-chip{background:#e8602c!important;border-color:#e8602c!important;color:#fff!important}' +
     '@media(prefers-reduced-motion:reduce){.bzg-card{transition:none}}';
   document.head.appendChild(css);
@@ -95,16 +96,24 @@
           if (location.hash === '#games') s.scrollIntoView();
         }
       }
-      // "Games" button in the top bar, next to "Blog".
-      if (header && !header.querySelector('[data-bzg-link]')) {
-        var blog = null;
-        header.querySelectorAll('a').forEach(function (a) { if (/^\s*blog\s*$/i.test(a.textContent)) blog = a; });
-        var chip = el('a', (blog ? blog.className : 'chip') + ' bzg-chip', 'Games');
+      // "Blog" and "Games" buttons in the top bar, after the logo. (The page's own Blog button
+      // is in the saved HTML but the app drops it once it loads, so it is put back here.)
+      if (header && header.firstElementChild && !header.querySelector('[data-bzg-link]')) {
+        var CHIP = 'chip border-cream/30 bg-ink/30 text-cream backdrop-blur';
+        var wrap = el('div', 'bzg-top');
+        wrap.setAttribute('data-bzg-link', '');
+        var hasBlog = false;
+        header.querySelectorAll('a').forEach(function (a) { if (/^\s*blog\s*$/i.test(a.textContent)) hasBlog = true; });
+        if (!hasBlog) {
+          var blog = el('a', CHIP, 'Blog');
+          blog.href = 'https://blog.bizi-b.shop/blog/';
+          wrap.appendChild(blog);
+        }
+        var chip = el('a', CHIP + ' bzg-chip', 'Games');
         chip.href = '/#games';
-        chip.setAttribute('data-bzg-link', '');
         chip.addEventListener('click', function (e) { track('home_menu', 'list'); goToGames(e); });
-        if (blog) blog.parentNode.insertBefore(chip, blog.nextSibling);
-        else header.appendChild(chip);
+        wrap.appendChild(chip);
+        header.insertBefore(wrap, header.firstElementChild.nextSibling);
       }
     } else if (header) {
       // "Games" link in the menu of the other pages.
